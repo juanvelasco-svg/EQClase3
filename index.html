@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elementos de Química | Clase 3</title>
+    <style>
+        /* ===== VARIABLES Y RESET (COLORES ORIGINALES INTACTOS) ===== */
+        :root {
+            --eq-gold: #E8B800;      /* Dorado más vivo */
+            --eq-dark: #0B2A3A;       /* Azul marino profundo */
+            --eq-blue: #1A4A5A;       /* Azul verdoso */
+            --eq-light: #2A6A7A;      /* Azul más claro para fondos */
+            --accent: #E94560;        /* Rojo acento */
+            --text: #1e3c4a;          /* Color de texto oscuro con tono azulado */
+            --white: #ffffff;
+            --sand: #f4e9c1;          /* Arena para detalles */
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0f2 0%, #c8d8dc 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--eq-dark) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 20px var(--shadow);
+            border-bottom: 5px solid var(--eq-gold);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .logo-EQ {
+            width: 180px;
+            height: auto;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            color: var(--eq-gold);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* ===== NAV ===== */
+        .nav-container {
+            background: var(--eq-dark);
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            background: var(--white);
+            color: var(--eq-dark);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+        }
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px var(--shadow);
+            border-left: 6px solid var(--eq-gold);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            color: var(--eq-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--eq-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 2rem;
+        }
+        h3 {
+            color: var(--eq-light);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        h4 {
+            color: var(--eq-blue);
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.15rem;
+        }
+
+        /* ===== CAJAS DE INFORMACIÓN ===== */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196f3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .bio-box {
+            background: linear-gradient(135deg, #d1ecf1 0%, #a8dadc 100%);
+            border-left: 5px solid #17a2b8;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .pharma-box {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .problem-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            min-width: 500px;
+        }
+        th {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover td {
+            background: #f8fff0;
+        }
+
+        /* ===== PESTAÑAS ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: var(--sand);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--eq-dark);
+        }
+        .tab.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== CALCULADORAS ===== */
+        .calculator {
+            background: linear-gradient(135deg, #fff9f5 0%, #fff0e8 100%);
+            border: 3px solid var(--eq-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .calc-title {
+            color: var(--eq-blue);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .calc-input-group {
+            margin: 1rem 0;
+        }
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--sand);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--eq-gold);
+        }
+        .calc-button {
+            background: var(--eq-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .calc-button:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-2px);
+        }
+        .calc-result {
+            background: var(--white);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== FLASHCARDS ===== */
+        .fc-stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .fc-stat {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .fc-stat.good { background: #28a745; }
+        .fc-stat.bad { background: #dc3545; }
+        .fc-stat.pending { background: #6c757d; }
+        .fc-stat.total { background: var(--eq-light); }
+        .fc-progress {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+        .fc-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--eq-gold), var(--accent));
+            transition: width 0.4s;
+        }
+        .flashcard-scene {
+            perspective: 1400px;
+            max-width: 720px;
+            height: 320px;
+            margin: 0 auto 1.5rem;
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: auto;
+            box-shadow: 0 8px 24px var(--shadow);
+            font-size: 1.15rem;
+        }
+        .fc-front {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: #fff;
+            border: 3px solid var(--eq-gold);
+        }
+        .fc-back {
+            background: linear-gradient(135deg, #fff9e6, var(--sand));
+            color: var(--text);
+            border: 3px solid var(--eq-gold);
+            transform: rotateY(180deg);
+        }
+        .fc-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        .fc-hint {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        .fc-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .fc-btn {
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+        }
+        .fc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .fc-btn.good { background: #28a745; }
+        .fc-btn.bad { background: #dc3545; }
+        .fc-btn:not(:disabled):hover { transform: translateY(-3px); }
+        .fc-link {
+            background: none;
+            border: none;
+            color: #6c757d;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== MAPA CONCEPTUAL ===== */
+        .map-container { overflow-x: auto; padding: 1rem 0; }
+        .map-tree, .map-tree ul { list-style: none; }
+        .map-tree ul {
+            display: none;
+            padding-left: 1.6rem;
+            margin-top: 0.6rem;
+            border-left: 3px solid var(--eq-gold);
+        }
+        .map-tree li.open>ul { display: block; animation: fadeIn 0.4s ease; }
+        .map-tree li { margin: 0.4rem 0; }
+        .map-node {
+            display: inline-block;
+            background: var(--eq-blue);
+            color: #fff;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .map-node:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateX(4px);
+        }
+        .map-node.root { background: var(--accent); font-size: 1.15rem; }
+        .map-node.branch { background: var(--eq-light); }
+        .map-leaf {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 2px solid var(--eq-gold);
+        }
+        li.has-children>.map-node::before { content: '▶ '; font-size: 0.8em; }
+        li.has-children.open>.map-node::before { content: '▼ '; font-size: 0.8em; }
+
+        /* ===== GLOSARIO ===== */
+        .glossary-term {
+            background: var(--white);
+            border: 2px solid var(--eq-gold);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .glossary-term:hover {
+            background: #fff9e6;
+            transform: translateX(5px);
+        }
+        .glossary-definition {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--eq-gold);
+        }
+        .glossary-definition.show { display: block; animation: fadeIn 0.3s ease; }
+
+        /* ===== ERRORES ===== */
+        .error-card {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .error-title { color: #dc3545; font-weight: 700; margin-bottom: 0.5rem; }
+        .correction {
+            background: #d4edda;
+            border-left: 3px solid #28a745;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ===== FUENTES MULTIMEDIA ===== */
+        .pdf-viewer-container {
+            width: 100%;
+            height: 600px;
+            border: 3px solid var(--eq-gold);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            background: #f0f4f5;
+        }
+        .pdf-viewer-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .media-card {
+            background: linear-gradient(135deg, #f8fcfd 0%, #e9f2f5 100%);
+            border: 2px solid var(--eq-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .media-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--eq-blue);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== QUIZ INTERACTIVO ORIENTADO ===== */
+        .quiz-container {
+            background: linear-gradient(135deg, var(--eq-blue) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-question {
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .quiz-badge {
+            display: inline-block;
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        .quiz-option {
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--eq-gold);
+            transform: translateY(-3px);
+        }
+        .quiz-option.selected-ok {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        .quiz-option.selected-try {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: none;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+        .quiz-secondary-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .quiz-secondary-btn:hover {
+            background: var(--eq-gold);
+            border-color: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .quiz-progress span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--eq-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--eq-gold);
+        }
+
+        /* ===== IMÁGENES Y LISTAS ===== */
+        .img-container {
+            text-align: center;
+            margin: 1.8rem 0;
+        }
+        .img-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .img-caption {
+            font-size: 0.9rem;
+            color: var(--eq-light);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        .card ul, .info-box ul, .bio-box ul, .pharma-box ul {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0;
+        }
+        .card li, .info-box li {
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.2rem; }
+            .logo-EQ { width: 150px; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-btn { padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .pdf-viewer-container { height: 420px; }
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+            .tab { flex-shrink: 0; padding: 0.6rem 1rem; font-size: 0.9rem; }
+            .flashcard-scene { height: 360px; }
+            .fc-face { font-size: 1rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/img/Logo-EQ.png" alt="Logo EQ" class="logo-EQ" />
+            <div>
+                <h1>Elementos de Química</h1>
+                <p class="subtitle">Comprender la materia - Cuidar la vida</p>
+                <p class="subtitle">Clase 3: Compuestos Iónicos y Moleculares, Enlace Químico, Mol y Número de Avogadro</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('inicio',this)">🏠 Inicio</button>
+            <button class="nav-btn" onclick="showSection('conceptos',this)">📚 Conceptos</button>
+            <button class="nav-btn" onclick="showSection('mapa',this)">🗺️ Mapa</button>
+            <button class="nav-btn" onclick="showSection('flashcards',this)">🃏 Flashcards</button>
+            <button class="nav-btn" onclick="showSection('herramientas',this)">🧮 Herramientas</button>
+            <button class="nav-btn" onclick="showSection('aplicaciones',this)">🏥 Aplicaciones</button>
+            <button class="nav-btn" onclick="showSection('mnemotecnias',this)">🧠 Nemotecnias</button>
+            <button class="nav-btn" onclick="showSection('glosario',this)">📖 Glosario</button>
+            <button class="nav-btn" onclick="showSection('errores',this)">⚠️ Errores</button>
+            <button class="nav-btn" onclick="showSection('fuentes',this)">🎧 Fuentes</button>
+            <button class="nav-btn" onclick="showSection('bibliografia',this)">📚 Bibliografía</button>
+            <button class="nav-btn" onclick="showSection('quiz',this)">🎯 Quiz</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==================== INICIO ==================== -->
+        <section id="inicio" class="section active">
+            <div class="card">
+                <h2>🎯 Resultados de Aprendizaje · Clase 3</h2>
+                <div class="info-box">
+                    <ul style="font-size:1.1rem; line-height:2;">
+                        <li>✓ Identificar compuestos iónicos y moleculares, así como su función química (grupo funcional)</li>
+                        <li>✓ Diferenciar entre unidad fórmula (u.f.) y molécula</li>
+                        <li>✓ Distinguir entre masa atómica, masa fórmula, masa molecular (u.m.a.) y masa molar (g/mol)</li>
+                        <li>✓ Aplicar el concepto de mol y el número de Avogadro (N<sub>A</sub> = 6,022 × 10²³) en cálculos de masa y partículas</li>
+                        <li>✓ Clasificar enlaces químicos (iónico, covalente polar, apolar y coordinado/dativo) y representar estructuras de Lewis</li>
+                    </ul>
+                </div>
+                <h3>🩺 Relevancia para las Ciencias de la Salud</h3>
+                <div class="bio-box">
+                    <strong>¿Por qué son clave los compuestos químicos y el mol en ciencias de la salud?</strong><br>
+                    Desde la dosificación exacta de medicamentos hasta el equilibrio electrolítico en el cuerpo humano:
+                    <ul style="margin-top:0.8rem;">
+                        <li><strong>Fármacos (compuestos moleculares):</strong> como la aspirina (C₉H₈O₄, M̄ = 180 g/mol) y el acetaminofeno/paracetamol (C₈H₉NO₂, M̄ = 151 g/mol).</li>
+                        <li><strong>Electrolitos (compuestos iónicos):</strong> el cloruro de sodio (NaCl) en el suero fisiológico se encuentra como iones Na⁺ y Cl⁻ formando unidades fórmula en red.</li>
+                        <li><strong>Biomoléculas:</strong> glucosa, aminoácidos como cisteína y tirosina, y vitamina B₃ presentan enlaces covalentes polares y apolares que determinan su solubilidad en agua.</li>
+                        <li><strong>Toxicología:</strong> cantidades tan pequeñas como 7,64 × 10¹⁸ unidades fórmula de KCN pueden ser letales.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCEPTOS (CLASE 3 + TALLER 3) ==================== -->
+        <section id="conceptos" class="section">
+            <div class="card">
+                <h2>📚 Conceptos Fundamentales · Clase 3 (Orientado al Taller 3)</h2>
+                <div id="conceptos-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('conceptos-tabs','sub-compuestos',this)">🧪 Compuestos y Funciones</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-enlaces',this)">🔗 Enlace Químico y Lewis</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-masas',this)">⚖️ Masas Unitarias y Molar</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-mol',this)">🔢 Mol y N° de Avogadro</button>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 1: COMPUESTOS Y FUNCIONES ==================== -->
+                    <div id="sub-compuestos" class="tab-content active">
+                        <h3>1. Compuestos Iónicos vs. Compuestos Moleculares</h3>
+                        <div class="info-box">
+                            Un <strong>compuesto químico</strong> es una sustancia pura formada por la combinación de dos o más elementos diferentes en proporciones fijas. Según el tipo de enlace químico se dividen en:
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Característica</th><th>Compuesto Iónico</th><th>Compuesto Molecular</th></tr>
+                                <tr><td><strong>Formado por</strong></td><td>Metal (catión +) + No metal (anión −) <em>(Excepción: sales de NH₄⁺)</em></td><td>Solo No metales (o H + No metal)</td></tr>
+                                <tr><td><strong>Tipo de enlace</strong></td><td>Iónico (transferencia de e⁻)</td><td>Covalente (compartición de e⁻)</td></tr>
+                                <tr><td><strong>Unidad mínima</strong></td><td><strong>Unidad fórmula (u.f.)</strong> en una red cristalina</td><td><strong>Molécula</strong> independiente</td></tr>
+                                <tr><td><strong>Estado y propiedades</strong></td><td>Sólidos a T° ambiente; altos puntos de fusión/ebullición; conducen electricidad fundidos o en solución acuosa</td><td>Gases, líquidos o sólidos de bajo punto de fusión; no conducen electricidad</td></tr>
+                                <tr><td><strong>Ejemplos Taller 3</strong></td><td>CaO, KI, Cu(OH)₂, NaOH, CaSO₄, MgCO₃, (NH₄)₂CO₃, NH₄Cl, Na₂S</td><td>HNO₂, HCl(g), H₂S(ac), NH₃, HCOOH, SO₂, CO₂, H₂SO₄</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="img-container">
+                            <img src="assets/img/compuestos-ionicos-moleculares.png" alt="Comparación entre red cristalina de NaCl y molécula de H2O" class="molecule-img">
+                            <p class="img-caption">NaCl forma una red iónica representada por unidades fórmula; H₂O forma moléculas individuales.</p>
+                        </div>
+
+                        <h3>2. Clasificación por Función Química (Clave para Taller 3)</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Tipo</th><th>Función Química</th><th>Composición</th><th>Ejemplos del Taller 3</th></tr>
+                                <tr><td rowspan="4"><strong>Iónicos</strong></td><td>Óxido metálico (básico)</td><td>Metal + O</td><td>CaO, Na₂O, Li₂O, MgO</td></tr>
+                                <tr><td>Hidróxido</td><td>Metal + OH⁻</td><td>Cu(OH)₂, NaOH, Mg(OH)₂, Al(OH)₃</td></tr>
+                                <tr><td>Sal haloidea</td><td>Metal (o NH₄⁺) + No metal</td><td>KI, KCl, Na₂S, CaF₂, CaBr₂, NH₄Cl</td></tr>
+                                <tr><td>Sal oxisal</td><td>Metal (o NH₄⁺) + No metal + O</td><td>CaSO₄, MgCO₃, (NH₄)₂CO₃, KMnO₄, K₂SO₄</td></tr>
+                                <tr><td rowspan="4"><strong>Moleculares</strong></td><td>Óxido no metálico (ácido)</td><td>No metal + O</td><td>SO₂, CO₂, N₂O₅, Cl₂O</td></tr>
+                                <tr><td>Hidruro no metálico</td><td>H + No metal (en estado gas)</td><td>HCl(g), HF(g), HI(g), NH₃, PH₃</td></tr>
+                                <tr><td>Ácido hidrácido</td><td>H + No metal (en solución acuosa <strong>ac</strong>)</td><td>HCl(ac), H₂S(ac), HF(ac)</td></tr>
+                                <tr><td>Ácido oxácido</td><td>H + No metal + O</td><td>H₂SO₄, HNO₂, HNO₃, H₂CO₃, HBrO₂, HClO₄</td></tr>
+                            </table>
+                        </div>
+                        <div class="tip-box">
+                            <strong>Ojo en el Taller 3:</strong><br>
+                            • Si un compuesto tiene <strong>H + No metal</strong> y dice <strong>(g)</strong> → es <strong>hidruro no metálico</strong>. Si dice <strong>(ac)</strong> → es <strong>ácido hidrácido</strong>.<br>
+                            • Los <strong>hidruros metálicos</strong> (Metal + H), como <strong>LiH</strong> y <strong>CaH₂</strong>, son compuestos iónicos formados por catión metálico e ion hidruro (H⁻).<br>
+                            • El ion amonio <strong>NH₄⁺</strong> se comporta como un catión metálico; por eso <strong>NH₄Cl</strong> y <strong>(NH₄)₂CO₃</strong> son compuestos <strong>iónicos</strong>.
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/mapa-funciones-quimicas.png" alt="Mapa de funciones químicas iónicas y moleculares" class="molecule-img">
+                            <p class="img-caption">Esquema de identificación rápida de funciones químicas.</p>
+                        </div>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 2: ENLACE QUÍMICO Y LEWIS ==================== -->
+                    <div id="sub-enlaces" class="tab-content">
+                        <h3>1. ¿Por qué se enlazan los átomos?</h3>
+                        <div class="info-box">
+                            Los átomos forman enlaces químicos para alcanzar <strong>mayor estabilidad</strong> (menor energía), generalmente completando 8 electrones en su último nivel (regla del octeto). Solo participan los <strong>electrones de valencia</strong> (último nivel). En todo enlace químico, las <strong>fuerzas de atracción</strong> predominan sobre las de repulsión.
+                        </div>
+
+                        <h3>2. Tipos de Enlace según Diferencia de Electronegatividad (ΔEN)</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Tipo de enlace</th><th>Comportamiento de e⁻</th><th>Criterio práctico (ΔEN)</th><th>Ejemplos</th></tr>
+                                <tr><td><strong>Iónico</strong></td><td>Transferencia de e⁻ (de metal a no metal)</td><td>ΔEN ≥ 1,7 (o Metal + No metal)</td><td>KCl, CaF₂, NaNO₃</td></tr>
+                                <tr><td><strong>Covalente Polar</strong></td><td>Compartición desigual de e⁻ (átomos diferentes)</td><td>0,4 ≤ ΔEN &lt; 1,7</td><td>H–O, C–O, N–H, O–F, H–S</td></tr>
+                                <tr><td><strong>Covalente Apolar</strong></td><td>Compartición igual de e⁻ (átomos iguales o C–H)</td><td>ΔEN &lt; 0,4 (o ΔEN = 0)</td><td>C–C, C–H (ΔEN = 0,35), O=O</td></tr>
+                                <tr><td><strong>Covalente Coordinado (Dativo)</strong></td><td>Un solo átomo aporta el par de e⁻ compartidos</td><td>Se representa con flecha (→)</td><td>H₂SO₄ (2 dativos), HNO₃ (1 dativo)</td></tr>
+                            </table>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/enlace-ionico-covalente.png" alt="Escala de electronegatividad y tipos de enlace" class="molecule-img">
+                            <p class="img-caption">Comparación entre enlace covalente apolar, covalente polar e iónico.</p>
+                        </div>
+
+                        <h3>3. Símbolos y Estructuras de Lewis (Para Taller 3)</h3>
+                        <ul>
+                            <li><strong>Identificar grupo y carga:</strong> El número de puntos alrededor del símbolo de Lewis indica los <strong>electrones de valencia</strong> y el grupo (en romano, A) para elementos representativos.
+                                <ul>
+                                    <li>1, 2 o 3 puntos (IA, IIA, IIIA) → tienden a <strong>perder e⁻</strong> formando cationes (+1, +2, +3).</li>
+                                    <li>5, 6 o 7 puntos (VA, VIA, VIIA) → tienden a <strong>ganar e⁻</strong> formando aniones (−3, −2, −1).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cruce de cargas para fórmulas iónicas:</strong>
+                                <ul>
+                                    <li>Rb (IA, +1) + Se (VIA, −2) → <strong>Rb₂Se</strong></li>
+                                    <li>Ba (IIA, +2) + F (VIIA, −1) → <strong>BaF₂</strong></li>
+                                    <li>Mg (IIA, +2) + P (VA, −3) → <strong>Mg₃P₂</strong></li>
+                                    <li>Li (IA, +1) + N (VA, −3) → <strong>Li₃N</strong></li>
+                                    <li>Mg²⁺ + NO₂⁻ → <strong>Mg(NO₂)₂</strong> &nbsp;|&nbsp; Mg²⁺ + PO₄³⁻ → <strong>Mg₃(PO₄)₂</strong></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div class="img-container">
+                            <img src="assets/img/lewis-dativo.png" alt="Estructuras de Lewis de ácido sulfúrico y ácido nítrico" class="molecule-img">
+                            <p class="img-caption">Enlaces covalentes coordinados (dativos) en H₂SO₄ (2 enlaces dativos) y HNO₃ (1 enlace dativo).</p>
+                        </div>
+
+                        <div class="problem-box">
+                            <strong>Tip para contar enlaces polares y apolares en biomoléculas (Ej. 24 del Taller 3):</strong><br>
+                            • Con los valores de EN del taller (C = 2,55; H = 2,20; O = 3,44; N = 3,04; S = 2,58):<br>
+                            • <strong>C–C</strong> (ΔEN = 0) y <strong>C–H</strong> (ΔEN = 0,35) → <strong>apolares</strong>.<br>
+                            • <strong>C–S</strong> (ΔEN = 0,03) → prácticamente <strong>apolar</strong>.<br>
+                            • <strong>C–O, O–H, C–N, N–H, S–H</strong> → <strong>polares</strong> (ΔEN ≥ 0,38/0,4).
+                        </div>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 3: MASAS UNITARIAS Y MOLAR ==================== -->
+                    <div id="sub-masas" class="tab-content">
+                        <h3>1. Diferencia entre las 4 Clases de Masa</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Tipo de Masa</th><th>¿A qué especie se aplica?</th><th>Unidad</th><th>Ejemplo de clase</th></tr>
+                                <tr><td><strong>Masa atómica</strong></td><td>1 átomo (elementos / gases nobles como He, Ne, Ar, Kr)</td><td><strong>u.m.a.</strong></td><td>Na = 23 u.m.a. | Ar = 40 u.m.a.</td></tr>
+                                <tr><td><strong>Masa fórmula</strong></td><td>1 unidad fórmula (solo compuestos <strong>iónicos</strong>)</td><td><strong>u.m.a.</strong></td><td>NaCl = 58,5 u.m.a. | CaCl₂ = 111 u.m.a.</td></tr>
+                                <tr><td><strong>Masa molecular</strong></td><td>1 molécula (solo compuestos <strong>moleculares</strong>)</td><td><strong>u.m.a.</strong></td><td>H₂O = 18 u.m.a. | H₂CO₃ = 62 u.m.a.</td></tr>
+                                <tr><td><strong>Masa molar (M̄)</strong></td><td>1 mol de átomos, moléculas o unidades fórmula (<strong>todas</strong> las sustancias)</td><td><strong>g/mol</strong></td><td>H₂O = 18 g/mol | NaCl = 58,5 g/mol</td></tr>
+                            </table>
+                        </div>
+                        <div class="tip-box">
+                            <strong>¡Error frecuente en el Taller 3!</strong><br>
+                            • Una sustancia <strong>iónica</strong> (ej. MgCO₃, KCl, Na₂O, CaF₂) <strong>NO tiene masa molecular</strong>; tiene <strong>masa fórmula</strong> (u.m.a.) y <strong>masa molar</strong> (g/mol).<br>
+                            • Una sustancia <strong>molecular</strong> (ej. NH₃, HCOOH, SO₂) <strong>NO tiene masa fórmula</strong>; tiene <strong>masa molecular</strong> (u.m.a.) y <strong>masa molar</strong> (g/mol).<br>
+                            • Un gas noble (ej. Ar, Kr) tiene <strong>masa atómica</strong> (u.m.a.) y <strong>masa molar</strong> (g/mol).
+                        </div>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 4: MOL Y NÚMERO DE AVOGADRO ==================== -->
+                    <div id="sub-mol" class="tab-content">
+                        <h3>1. El Mol y el Número de Avogadro (N<sub>A</sub>)</h3>
+                        <div class="info-box">
+                            Un <strong>mol</strong> es la cantidad de materia que contiene tantas entidades (átomos, moléculas, u.f. o iones) como átomos hay en exactamente 12 g de ¹²C puro. Ese número es el <strong>Número de Avogadro (N<sub>A</sub>)</strong>:<br><br>
+                            <div style="text-align:center; font-size:1.3rem; font-weight:700;">1 mol = 6,022 × 10²³ partículas</div>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/balanza-mol-avogadro.png" alt="Balanza mostrando 12 g de C = 6,022 x 10^23 átomos" class="molecule-img">
+                            <p class="img-caption">12 g de carbono-12 contienen exactamente 1 mol (6,022 × 10²³) de átomos de carbono.</p>
+                        </div>
+
+                        <h3>2. Fórmulas Clave para Resolver el Taller 3</h3>
+                        <div class="problem-box">
+                            <div style="text-align:center; font-size:1.25rem; font-weight:700; margin-bottom:1rem;">
+                                n (mol) = m (g) / M̄ (g/mol) &nbsp;&nbsp;|&nbsp;&nbsp; n (mol) = N° partículas / N<sub>A</sub>
+                            </div>
+                            <strong>Ejemplo directo (masa → moléculas):</strong> ¿Cuántas moléculas hay en 10 g de HCl (M̄ = 36,5 g/mol)?<br>
+                            N° moléculas = (10 g × 6,022 × 10²³) / 36,5 g/mol = <strong>1,65 × 10²³ moléculas</strong><br><br>
+                            <strong>Ejemplo inverso (u.f. → masa en gramos):</strong> Si tienes 2,01 × 10²³ u.f. de KCl (M̄ = 74,5 g/mol):<br>
+                            n = (2,01 × 10²³) / (6,022 × 10²³) = 0,334 mol → m = 0,334 × 74,5 = <strong>24,87 g</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAPA CONCEPTUAL ==================== -->
+        <section id="mapa" class="section">
+            <div class="card">
+                <h2>🗺️ Mapa Conceptual Interactivo · Clase 3</h2>
+                <p style="margin-bottom:1rem;">Haz <strong>clic</strong> en cada nodo para desplegar u ocultar sus ramas.</p>
+                <div class="map-container">
+                    <ul class="map-tree">
+                        <li class="has-children open">
+                            <div class="map-node root" onclick="toggleMap(this)">🧪 Compuestos, Enlaces y Mol</div>
+                            <ul>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🧱 Compuestos Químicos</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Iónicos (Metal + No metal) → Red iónica → Unidad fórmula (u.f.)</span></li>
+                                        <li><span class="map-leaf">Moleculares (No metales) → Molécula</span></li>
+                                        <li><span class="map-leaf">Funciones: Óxidos, Hidróxidos, Sales, Hidruros, Ácidos</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🔗 Enlace Químico</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Iónico (transferencia de e⁻, ΔEN ≥ 1,7)</span></li>
+                                        <li><span class="map-leaf">Covalente polar (0,4 ≤ ΔEN &lt; 1,7) y apolar (ΔEN &lt; 0,4)</span></li>
+                                        <li><span class="map-leaf">Covalente coordinado/dativo (H₂SO₄, HNO₃)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">⚖️ Relaciones de Masa</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Masa atómica (u.m.a.) → 1 átomo</span></li>
+                                        <li><span class="map-leaf">Masa fórmula (u.m.a.) → 1 u.f. (iónico)</span></li>
+                                        <li><span class="map-leaf">Masa molecular (u.m.a.) → 1 molécula (molecular)</span></li>
+                                        <li><span class="map-leaf">Masa molar (g/mol) → 1 mol de sustancia</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🔢 Mol y Avogadro</div>
+                                    <ul>
+                                        <li><span class="map-leaf">1 mol = 6,022 × 10²³ partículas</span></li>
+                                        <li><span class="map-leaf">n = m / M̄ &nbsp;|&nbsp; n = N° partículas / N<sub>A</sub></span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FLASHCARDS ==================== -->
+        <section id="flashcards" class="section">
+            <div class="card">
+                <h2>🃏 Flashcards de Estudio · Clase 3</h2>
+                <p>Haz <strong>clic</strong> en la tarjeta para voltearla y ver la respuesta. Luego califícate con honestidad.</p>
+
+                <div class="fc-stats">
+                    <span class="fc-stat good">✅ Buenas: <span id="fc-good">0</span></span>
+                    <span class="fc-stat bad">❌ Malas: <span id="fc-bad">0</span></span>
+                    <span class="fc-stat pending">⏳ Pendientes: <span id="fc-left">0</span></span>
+                    <span class="fc-stat total">📈 Historial: <span id="fc-hist">0 ✓ / 0 ✗</span></span>
+                </div>
+                <div class="fc-progress"><div class="fc-progress-bar" id="fc-bar"></div></div>
+
+                <div class="flashcard-scene" id="fc-scene">
+                    <div class="flashcard" id="fc-card" onclick="flipCard()">
+                        <div class="fc-face fc-front">
+                            <div class="fc-label">PREGUNTA</div>
+                            <div id="fc-question"></div>
+                            <span class="fc-hint">Clic para voltear ✨</span>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <div class="fc-label">RESPUESTA</div>
+                            <div id="fc-answer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-controls" id="fc-controls">
+                    <button class="fc-btn good" id="btn-fc-good" onclick="gradeCard(true)" disabled>✅ La sabía</button>
+                    <button class="fc-btn bad" id="btn-fc-bad" onclick="gradeCard(false)" disabled>❌ No la sabía</button>
+                </div>
+
+                <div id="fc-summary" class="calc-result" style="max-width:720px;margin:1rem auto;"></div>
+                <div style="text-align:center;">
+                    <button class="calc-button" onclick="resetFlashcards()">🔄 Reiniciar Flashcards</button><br>
+                    <button class="fc-link" onclick="borrarHistorial()">Borrar historial acumulado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HERRAMIENTAS ==================== -->
+        <section id="herramientas" class="section">
+            <div class="card">
+                <h2>🧮 Herramientas Interactivas · Clase 3</h2>
+                <div id="herramientas-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('herramientas-tabs','calc-mol',this)">🔢 Conversor Masa ↔ Moles ↔ Partículas</button>
+                        <button class="tab" onclick="showTab('herramientas-tabs','calc-enlace',this)">🔗 Clasificador de Enlace (ΔEN)</button>
+                    </div>
+
+                    <div id="calc-mol" class="tab-content active">
+                        <div class="calculator">
+                            <div class="calc-title">🔢 Calculadora de Moles y Número de Avogadro</div>
+                            <div class="calc-input-group">
+                                <label>Masa molar de la sustancia M̄ (g/mol):</label>
+                                <input type="number" step="0.01" id="mol-mm" placeholder="ej. 98 para H₂SO₄ o 180 para aspirina" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Masa de la muestra en gramos (g):</label>
+                                <input type="number" step="0.001" id="mol-g" placeholder="ej. 45" />
+                            </div>
+                            <button class="calc-button" onclick="calcularMoles()">Calcular moles y partículas</button>
+                            <div id="resultado-mol" class="calc-result"></div>
+                        </div>
+                    </div>
+
+                    <div id="calc-enlace" class="tab-content">
+                        <div class="calculator">
+                            <div class="calc-title">🔗 Clasificador de Tipo de Enlace por Electronegatividad (ΔEN)</div>
+                            <div class="calc-input-group">
+                                <label>Electronegatividad del átomo 1 (EN₁):</label>
+                                <input type="number" step="0.01" id="en1" placeholder="ej. 3.44 (O)" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Electronegatividad del átomo 2 (EN₂):</label>
+                                <input type="number" step="0.01" id="en2" placeholder="ej. 2.20 (H)" />
+                            </div>
+                            <button class="calc-button" onclick="clasificarEnlace()">Evaluar enlace</button>
+                            <div id="resultado-enlace" class="calc-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APLICACIONES ==================== -->
+        <section id="aplicaciones" class="section">
+            <div class="card">
+                <h2>🏥 Aplicaciones en Ciencias de la Salud</h2>
+                <div class="bio-box">
+                    <ul>
+                        <li><strong>Acetaminofeno (paracetamol, C₈H₉NO₂):</strong> compuesto molecular con masa molar de <strong>151 g/mol</strong>.</li>
+                        <li><strong>Aspirina (C₉H₈O₄):</strong> 0,0287 moles equivalen a <strong>5,17 g</strong> de fármaco (M̄ = 180 g/mol).</li>
+                        <li><strong>Cisteína (C₃H₇NO₂S):</strong> aminoácido con enlaces polares y apolares, M̄ = <strong>121 g/mol</strong>.</li>
+                        <li><strong>Cianuro de potasio (KCN):</strong> compuesto iónico altamente tóxico; 7,64 × 10¹⁸ unidades fórmula pueden resultar letales.</li>
+                    </ul>
+                </div>
+                <div class="img-container">
+                    <img src="assets/img/aplicaciones_salud_c3.png" alt="Biomoléculas y fármacos importantes" class="molecule-img">
+                    <p class="img-caption">Glucosa, tirosina, cisteína y vitamina B₃: moléculas esenciales estudiadas en el Taller 3.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MNEMOTECNIAS ==================== -->
+        <section id="mnemotecnias" class="section">
+            <div class="card">
+                <h2>🧠 Nemotecnias de la Clase 3</h2>
+                <div class="info-box">
+                    <strong>¿Iónico o Molecular?</strong><br>
+                    <em>"Si hay <strong>M</strong>etal o <strong>NH₄⁺</strong> → es <strong>I</strong>ónico y usa <strong>U</strong>nidad <strong>F</strong>órmula (M-I-UF). Si son puros <strong>N</strong>o <strong>M</strong>etales → es <strong>M</strong>olecular y usa <strong>M</strong>olécula."</em>
+                </div>
+                <div class="tip-box">
+                    <strong>¿(g) o (ac)?</strong><br>
+                    <em>"Con la <strong>G</strong> es <strong>G</strong>as (hidruro no metálico). Con <strong>AC</strong> es <strong>Á</strong>cido (hidrácido en agua)."</em>
+                </div>
+                <div class="bio-box">
+                    <strong>Triángulo del Mol:</strong><br>
+                    • De gramos a moles → <strong>divide</strong> entre M̄.<br>
+                    • De moles a partículas → <strong>multiplica</strong> por 6,022 × 10²³.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GLOSARIO ==================== -->
+        <section id="glosario" class="section">
+            <div class="card">
+                <h2>📖 Glosario Interactivo</h2>
+                <p style="margin-bottom:1.5rem;">Haz clic en cada término para ver su definición:</p>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Unidad fórmula (u.f.)</strong><div class="glossary-definition">Cantidad más pequeña de un compuesto iónico que indica el número y tipo de iones que forman la red cristalina.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Molécula</strong><div class="glossary-definition">Partícula más pequeña de un compuesto molecular (unida por enlaces covalentes) que conserva sus propiedades físicas y químicas.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Masa fórmula</strong><div class="glossary-definition">Masa en u.m.a. de una unidad fórmula de un compuesto iónico.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Masa molecular</strong><div class="glossary-definition">Masa en u.m.a. de una molécula de un compuesto molecular.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Masa molar (M̄)</strong><div class="glossary-definition">Masa en gramos de 1 mol de unidades de una sustancia (g/mol).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Mol</strong><div class="glossary-definition">Cantidad de sustancia que contiene 6,022 × 10²³ partículas (átomos, moléculas, u.f. o iones).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Enlace covalente coordinado (dativo)</strong><div class="glossary-definition">Enlace covalente donde uno solo de los átomos aporta el par de electrones compartidos.</div></div>
+            </div>
+        </section>
+
+        <!-- ==================== ERRORES COMUNES ==================== -->
+        <section id="errores" class="section">
+            <div class="card">
+                <h2>⚠️ Errores Comunes de Estudiantes</h2>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 1: Decir "molécula de NaCl" o "masa molecular de MgCO₃"</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Los compuestos iónicos forman redes cristalinas; se debe decir <strong>unidad fórmula</strong> y <strong>masa fórmula</strong> (u.m.a.).</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 2: Expresar la masa de 1 mol de H₂O como 18 u.m.a.</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> 1 molécula de H₂O pesa 18 u.m.a., pero <strong>1 mol de H₂O pesa 18 g</strong> (M̄ = 18 g/mol).</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 3: Creer que todos los electrones del átomo participan en un enlace</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Solo participan los <strong>electrones de valencia</strong> (los del último nivel).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FUENTES (CLASE 3) ==================== -->
+        <section id="fuentes" class="section">
+            <div class="card">
+                <h2>🎧 Fuentes y Material Multimedia · Clase 3</h2>
+                <p>Accede a la presentación oficial de la Clase 3 en PDF y a los recursos audiovisuales seleccionados para reforzar los temas del Taller 3.</p>
+
+                <h3>📄 Clase 3 (PDF)</h3>
+                <div class="pdf-viewer-container">
+                    <iframe src="assets/fuentes/pdf/CLASE_03_2027-V.pdf" title="Clase 3 - Compuestos iónicos y moleculares, Mol y Avogadro">
+                        Tu navegador no soporta la visualización directa de PDFs.
+                    </iframe>
+                </div>
+                <div style="margin-bottom:2rem;">
+                    <a href="assets/fuentes/pdf/CLASE_03_2027-V.pdf" download class="calc-button">⬇️ Descargar PDF de la Clase 3</a>
+                    <a href="assets/fuentes/pdf/CLASE_03_2027-V.pdf" target="_blank" class="calc-button" style="background:var(--eq-light);">🔗 Abrir en pestaña nueva</a>
+                </div>
+
+                <h3>🎬 Videos de Refuerzo</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Video · Enlaces y Lewis</span>
+                        <h4>Enlace iónico, covalente polar, apolar y dativo</h4>
+                        <p style="font-size:0.9rem;">Explicación visual de diferencia de electronegatividad (ΔEN) y estructuras de Lewis para ácidos oxácidos.</p>
+                        <a href="https://www.youtube.com/results?search_query=enlace+ionico+covalente+polar+apolar+coordinado+dativo+lewis" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">▶️ Buscar / Ver en YouTube</a>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Video · Mol y Avogadro</span>
+                        <h4>Cálculos de mol, masa molar y número de Avogadro</h4>
+                        <p style="font-size:0.9rem;">Ejercicios paso a paso de conversión de gramos a moles, moléculas y unidades fórmula.</p>
+                        <a href="https://www.youtube.com/results?search_query=calculos+de+mol+masa+molar+numero+de+avogadro+ejercicios" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">▶️ Buscar / Ver en YouTube</a>
+                    </div>
+                </div>
+
+                <h3>🎙️ Podcasts y Audios</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Podcast · Concepto de Mol</span>
+                        <h4>Amedeo Avogadro y el número más famoso de la química</h4>
+                        <p style="font-size:0.9rem;">Historia y significado práctico del mol para contar átomos y moléculas en el laboratorio.</p>
+                        <a href="https://www.youtube.com/results?search_query=podcast+numero+de+avogadro+que+es+un+mol" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">🎧 Escuchar en YouTube</a>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Podcast · Salud y Enlaces</span>
+                        <h4>Enlaces químicos en fármacos y biomoléculas</h4>
+                        <p style="font-size:0.9rem;">Cómo la polaridad de los enlaces define la acción de la glucosa, aminoácidos y medicamentos en el cuerpo.</p>
+                        <a href="https://www.youtube.com/results?search_query=podcast+enlaces+quimicos+en+biomoleculas+y+farmacos" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">🎧 Escuchar en YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BIBLIOGRAFÍA ==================== -->
+        <section id="bibliografia" class="section">
+            <div class="card">
+                <h2>📚 Bibliografía Universitaria</h2>
+                <div class="info-box"><strong>1. Chang, R., & Goldsby, K. A. (2017).</strong> <em>Química</em> (12ª ed.). McGraw-Hill.</div>
+                <div class="info-box"><strong>2. Brown, T. L., LeMay, H. E., Bursten, B. E., & Murphy, C. J. (2018).</strong> <em>Química: La Ciencia Central</em> (13ª ed.). Pearson.</div>
+                <div class="info-box"><strong>3. Petrucci, R. H., Herring, F. G., Madura, J. D., & Bissonnette, C. (2017).</strong> <em>Química General</em> (11ª ed.). Pearson.</div>
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ (52 PREGUNTAS CLASE 3 Y TALLER 3) ==================== -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2>🎯 Quiz de Autoevaluación Orientado · Clase 3</h2>
+                <div class="info-box">
+                    Cada vez que inicias una ronda se seleccionan <strong>10 preguntas al azar</strong> de una base de datos de <strong>52 preguntas basadas en la Clase 3 y el Taller 3</strong>. El sistema te brinda <strong>orientación y pistas</strong> para encontrar la respuesta correcta por ti mismo, sin revelártela directamente.
+                </div>
+                <div id="quiz-container"></div>
+                <div style="text-align:center;margin-top:1.5rem;">
+                    <button class="calc-button" onclick="cargarQuiz()">🔄 Nueva ronda de 10 preguntas</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p style="font-size:1.2rem;margin-bottom:0.5rem;">Elementos de Química</p>
+        <p>Comprender la materia - Cuidar la Vida</p>
+        <p style="margin-top:2rem;font-size:0.9rem;">© 2026 · Material educativo para estudiantes de ciencias de la salud · Repositorio EQClase3</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(groupId, tabId, btn) {
+            const group = document.getElementById(groupId);
+            group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function toggleMap(node) { node.parentElement.classList.toggle('open'); }
+
+        function toggleDefinition(el) {
+            const def = el.querySelector('.glossary-definition');
+            def.classList.toggle('show');
+            el.style.background = def.classList.contains('show') ? '#fff9e6' : 'var(--white)';
+        }
+
+        // ============================================================
+        //  FLASHCARDS CLASE 3
+        // ============================================================
+        const flashcards = [
+            { q: '¿Qué diferencia a un compuesto iónico de uno molecular?', a: 'El iónico se forma entre metal y no metal (enlace iónico, unidad fórmula). El molecular entre no metales (enlace covalente, molécula).' },
+            { q: '¿Qué es la unidad fórmula (u.f.)?', a: 'La agrupación más pequeña de iones (catión y anión) que representa a un compuesto iónico.' },
+            { q: '¿Qué diferencia hay entre HCl(g) y HCl(ac)?', a: 'HCl(g) es un hidruro no metálico. HCl(ac) en solución acuosa es un ácido hidrácido.' },
+            { q: '¿Cuál es el valor del Número de Avogadro (Nₐ)?', a: '6,022 × 10²³ partículas por cada mol.' },
+            { q: '¿Qué unidades se usan para masa fórmula y para masa molar?', a: 'Masa fórmula: u.m.a. (1 u.f.). Masa molar: g/mol (1 mol).' },
+            { q: '¿Cuántos enlaces covalentes dativos tiene el H₂SO₄?', a: 'Dos enlaces covalentes coordinados (dativos).' },
+            { q: '¿Cuál es el valor de ΔEN típico para un enlace covalente apolar?', a: 'ΔEN < 0,4 (por ejemplo C–C o C–H).' },
+            { q: '¿Qué tipo de compuesto es el NH₄Cl?', a: 'Iónico (sal haloidea), porque el ion amonio NH₄⁺ actúa como catión.' }
+        ];
+
+        let fcIndex = 0, fcFlipped = false, fcGood = 0, fcBad = 0, fcDone = false;
+
+        function fcUpdateStats() {
+            document.getElementById('fc-good').textContent = fcGood;
+            document.getElementById('fc-bad').textContent = fcBad;
+            document.getElementById('fc-left').textContent = Math.max(0, flashcards.length - fcIndex);
+            const tg = parseInt(localStorage.getItem('fc3TotalGood') || '0', 10);
+            const tb = parseInt(localStorage.getItem('fc3TotalBad') || '0', 10);
+            document.getElementById('fc-hist').textContent = tg + ' ✓ / ' + tb + ' ✗';
+            document.getElementById('fc-bar').style.width = (fcIndex / flashcards.length * 100) + '%';
+        }
+
+        function fcRenderCard() {
+            const card = document.getElementById('fc-card');
+            card.classList.remove('flipped');
+            fcFlipped = false;
+            document.getElementById('fc-question').textContent = flashcards[fcIndex].q;
+            document.getElementById('fc-answer').textContent = flashcards[fcIndex].a;
+            document.getElementById('btn-fc-good').disabled = true;
+            document.getElementById('btn-fc-bad').disabled = true;
+            fcUpdateStats();
+        }
+
+        function flipCard() {
+            if (fcDone) return;
+            const card = document.getElementById('fc-card');
+            card.classList.toggle('flipped');
+            fcFlipped = card.classList.contains('flipped');
+            document.getElementById('btn-fc-good').disabled = !fcFlipped;
+            document.getElementById('btn-fc-bad').disabled = !fcFlipped;
+        }
+
+        function gradeCard(wasGood) {
+            if (!fcFlipped || fcDone) return;
+            if (wasGood) {
+                fcGood++;
+                localStorage.setItem('fc3TotalGood', String(parseInt(localStorage.getItem('fc3TotalGood') || '0', 10) + 1));
+            } else {
+                fcBad++;
+                localStorage.setItem('fc3TotalBad', String(parseInt(localStorage.getItem('fc3TotalBad') || '0', 10) + 1));
+            }
+            fcIndex++;
+            if (fcIndex < flashcards.length) fcRenderCard();
+            else {
+                fcDone = true;
+                document.getElementById('fc-scene').style.display = 'none';
+                document.getElementById('fc-controls').style.display = 'none';
+                const pct = Math.round(fcGood / (fcGood + fcBad) * 100);
+                const sum = document.getElementById('fc-summary');
+                sum.innerHTML = `<strong>Resumen:</strong> ✅ ${fcGood} buenas | ❌ ${fcBad} malas (${pct}%)`;
+                sum.classList.add('show');
+                fcUpdateStats();
+            }
+        }
+
+        function resetFlashcards() {
+            fcIndex = 0; fcGood = 0; fcBad = 0; fcDone = false;
+            document.getElementById('fc-scene').style.display = 'block';
+            document.getElementById('fc-controls').style.display = 'flex';
+            document.getElementById('fc-summary').classList.remove('show');
+            fcRenderCard();
+        }
+
+        function borrarHistorial() {
+            localStorage.removeItem('fc3TotalGood');
+            localStorage.removeItem('fc3TotalBad');
+            fcUpdateStats();
+        }
+
+        // ============================================================
+        //  HERRAMIENTAS INTERACTIVAS
+        // ============================================================
+        function calcularMoles() {
+            const mm = parseFloat(document.getElementById('mol-mm').value);
+            const g = parseFloat(document.getElementById('mol-g').value);
+            const res = document.getElementById('resultado-mol');
+            if (isNaN(mm) || isNaN(g) || mm <= 0 || g < 0) {
+                res.innerHTML = '<span style="color:#f44336;">⚠️ Ingresa valores positivos válidos.</span>';
+                res.classList.add('show'); return;
+            }
+            const moles = g / mm;
+            const part = moles * 6.022e23;
+            res.innerHTML = `<strong>Resultados:</strong><br>🔹 <strong>Moles (n):</strong> ${moles.toFixed(4)} mol<br>🔸 <strong>N° de partículas (moléculas o u.f.):</strong> ${part.toExponential(3)}`;
+            res.classList.add('show');
+        }
+
+        function clasificarEnlace() {
+            const e1 = parseFloat(document.getElementById('en1').value);
+            const e2 = parseFloat(document.getElementById('en2').value);
+            const res = document.getElementById('resultado-enlace');
+            if (isNaN(e1) || isNaN(e2) || e1 < 0 || e2 < 0) {
+                res.innerHTML = '<span style="color:#f44336;">⚠️ Ingresa electronegatividades válidas.</span>';
+                res.classList.add('show'); return;
+            }
+            const diff = Math.abs(e1 - e2);
+            let tipo = '';
+            if (diff >= 1.7) tipo = 'Enlace Iónico (transferencia de electrones)';
+            else if (diff >= 0.4) tipo = 'Enlace Covalente Polar (compartición desigual)';
+            else tipo = 'Enlace Covalente Apolar (compartición igual/casi igual)';
+            res.innerHTML = `<strong>ΔEN = ${diff.toFixed(2)}</strong><br>🔹 <strong>Clasificación estimada:</strong> ${tipo}`;
+            res.classList.add('show');
+        }
+
+        // ============================================================
+        //  BASE DE DATOS DE 52 PREGUNTAS (CLASE 3 Y TALLER 3 - ORIENTADAS)
+        // ============================================================
+        const preguntasBase = [
+            // Compuestos iónicos/moleculares y funciones (1-18)
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué tipo de compuesto y función química corresponde al CaO?', opciones:['Iónico – Óxido metálico (básico)','Molecular – Óxido no metálico','Iónico – Hidróxido','Molecular – Ácido oxácido'], correcta:0, pista:'El calcio (Ca) es un metal unido al oxígeno (O).' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Cómo se clasifica el KI (yoduro de potasio)?', opciones:['Molecular – Hidruro','Iónico – Sal haloidea','Iónico – Sal oxisal','Iónico – Óxido básico'], correcta:1, pista:'Es la unión de un metal (K) con un no metal (I), sin oxígeno.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué tipo de compuesto y función es el HNO₂?', opciones:['Iónico – Sal oxisal','Molecular – Ácido oxácido','Molecular – Hidruro','Iónico – Hidróxido'], correcta:1, pista:'Contiene H + no metal (N) + oxígeno (O).' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Cómo se clasifica el Cu(OH)₂?', opciones:['Iónico – Hidróxido','Molecular – Ácido oxácido','Iónico – Sal haloidea','Molecular – Óxido ácido'], correcta:0, pista:'Presenta un metal (Cu) unido al grupo funcional hidróxido (OH⁻).' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué función química corresponde al HCl(g)?', opciones:['Ácido hidrácido','Hidruro no metálico','Sal haloidea','Hidróxido'], correcta:1, pista:'Fíjate en el estado físico entre paréntesis: es gas (g), no acuoso (ac).' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué función química corresponde al H₂S(ac)?', opciones:['Hidruro no metálico','Ácido hidrácido','Ácido oxácido','Sal haloidea'], correcta:1, pista:'Al estar en solución acuosa (ac), un hidruro de H + no metal actúa como ácido.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Cómo se clasifica el CaSO₄?', opciones:['Sal haloidea','Sal oxisal','Hidróxido','Ácido oxácido'], correcta:1, pista:'Está formado por metal (Ca) + no metal (S) + oxígeno (O).' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué compuesto es un hidruro metálico?', opciones:['NH₃','H₂SO₄','LiH','HCl(g)'], correcta:2, pista:'Busca la combinación de un metal (grupo IA o IIA) con hidrógeno.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué compuesto es un ácido oxácido?', opciones:['HF(ac)','HBrO₂','CaH₂','Na₂S'], correcta:1, pista:'Debe tener hidrógeno, un no metal y oxígeno.' },
+            { tema:'Compuestos y Funciones', pregunta:'El compuesto NH₄Cl se clasifica como:', opciones:['Molecular – Sal haloidea','Iónico – Sal haloidea','Molecular – Hidruro','Iónico – Sal oxisal'], correcta:1, pista:'El ion amonio (NH₄⁺) actúa como un catión y se une al anión Cl⁻.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Cuál de los siguientes compuestos es un óxido no metálico?', opciones:['Li₂O','Na₂O','SO₂','CaO'], correcta:2, pista:'Busca un no metal combinado con oxígeno.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué propiedad caracteriza a los compuestos iónicos?', opciones:['Conducen electricidad en estado sólido','Bajo punto de fusión','Conducen electricidad fundidos o en solución acuosa','Forman moléculas independientes'], correcta:2, pista:'Sus iones necesitan movilidad para transportar corriente eléctrica.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué compuesto NO es iónico?', opciones:['K₂SO₄','CaF₂','NaNO₃','CS₂'], correcta:3, pista:'Identifica el único formado exclusivamente por no metales.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Cómo se denomina la unidad más pequeña de un compuesto iónico?', opciones:['Átomo','Molécula','Unidad fórmula (u.f.)','Electrón'], correcta:2, pista:'Los compuestos iónicos forman redes cristalinas, no moléculas aisladas.' },
+            { tema:'Compuestos y Funciones', pregunta:'El H₂CO₃ y el HNO₃ son ejemplos de:', opciones:['Ácidos hidrácidos','Ácidos oxácidos','Sales oxisales','Hidróxidos'], correcta:1, pista:'Ambos inician con H y terminan con O junto a un no metal.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Cuál de los siguientes es un compuesto molecular?', opciones:['MgCO₃','KCl','(NH₄)₂CO₃','PH₃'], correcta:3, pista:'Tanto el fósforo (P) como el hidrógeno (H) son no metales.' },
+            { tema:'Compuestos y Funciones', pregunta:'El CaH₂ se clasifica como:', opciones:['Hidruro metálico','Hidruro no metálico','Ácido hidrácido','Sal haloidea'], correcta:0, pista:'El calcio (Ca) es un metal alcalinotérreo.' },
+            { tema:'Compuestos y Funciones', pregunta:'¿Qué elementos se encuentran en la naturaleza como átomos aislados (monoatómicos)?', opciones:['Oxígeno e hidrógeno','Gases nobles (He, Ne, Ar, Kr, Xe, Rn)','Metales alcalinos','Halógenos'], correcta:1, pista:'Tienen su capa de valencia completa y no necesitan enlazarse.' },
+
+            // Enlace químico, polaridad y Lewis (19-33)
+            { tema:'Enlace y Lewis', pregunta:'¿Cuál es el objetivo principal por el que los átomos forman enlaces químicos?', opciones:['Aumentar su masa','Alcanzar mayor estabilidad','Perder protones','Convertirse en isótopos'], correcta:1, pista:'Al enlazarse disminuye su energía potencial.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Qué electrones participan en la formación de un enlace químico?', opciones:['Los electrones internos','Todos los electrones del átomo','Solo los electrones de valencia (último nivel)','Los electrones de la capa n=1'], correcta:2, pista:'Son los electrones más externos y se representan con puntos en Lewis.' },
+            { tema:'Enlace y Lewis', pregunta:'En un enlace iónico ocurre principalmente:', opciones:['Compartición de electrones','Transferencia de electrones','Repulsión entre iones opuestos','Unión de dos gases nobles'], correcta:1, pista:'El metal cede electrones y el no metal los gana.' },
+            { tema:'Enlace y Lewis', pregunta:'En un enlace químico estable, las fuerzas de atracción respecto a las de repulsión son:', opciones:['Menores','Iguales','Mayores','Inexistentes'], correcta:2, pista:'Si las repulsiones fueran mayores, los átomos se separarían.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Qué tipo de enlace predomina en el KCl?', opciones:['Covalente apolar','Covalente polar','Iónico','Dativo'], correcta:2, pista:'EN(K) = 0,82 y EN(Cl) = 3,16; calcula ΔEN.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Qué tipo de enlace predomina en el OF₂?', opciones:['Iónico','Covalente polar','Covalente apolar','Metálico'], correcta:1, pista:'EN(F) = 3,98 y EN(O) = 3,44; ΔEN = 0,54.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Cuántos enlaces covalentes coordinados (dativos) presenta la molécula de ácido sulfúrico (H₂SO₄)?', opciones:['0','1','2','4'], correcta:2, pista:'El azufre (S) cede pares de electrones a los dos oxígenos que no tienen hidrógeno.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Cuántos enlaces covalentes coordinados (dativos) presenta el ácido nítrico (HNO₃)?', opciones:['0','1','2','3'], correcta:1, pista:'El nitrógeno comparte un par propio hacia uno de los oxígenos terminales.' },
+            { tema:'Enlace y Lewis', pregunta:'Si un elemento representativo tiene 6 puntos en su símbolo de Lewis, ¿a qué grupo pertenece?', opciones:['IVA','VA','VIA','VIIA'], correcta:2, pista:'El número de puntos en Lewis indica el grupo en números romanos para representativos.' },
+            { tema:'Enlace y Lewis', pregunta:'Si un elemento representativo pertenece al grupo IIA, ¿cuál es la carga más probable de su ion?', opciones:['+1','+2','−2','−1'], correcta:1, pista:'Al tener solo 2 electrones de valencia, le resulta más fácil perderlos.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Cuál es la fórmula del compuesto iónico formado entre Rb (IA) y Se (VIA)?', opciones:['RbSe','Rb₂Se','RbSe₂','Rb₃Se'], correcta:1, pista:'Cruza las cargas: Rb⁺¹ y Se⁻².' },
+            { tema:'Enlace y Lewis', pregunta:'¿Cuál es la fórmula del compuesto iónico formado entre Ba (IIA) y F (VIIA)?', opciones:['BaF','Ba₂F','BaF₂','Ba₃F₂'], correcta:2, pista:'El bario forma Ba²⁺ y el flúor forma F⁻.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Cuál es la fórmula del compuesto iónico formado entre Mg (IIA) y P (VA)?', opciones:['MgP','Mg₂P₃','Mg₃P₂','Mg₃P'], correcta:2, pista:'Cruza las cargas: Mg²⁺ y P³⁻.' },
+            { tema:'Enlace y Lewis', pregunta:'¿Cuál es la fórmula del compuesto que forman Mg²⁺ y PO₄³⁻?', opciones:['MgPO₄','Mg₂(PO₄)₃','Mg₃(PO₄)₂','Mg(PO₄)₂'], correcta:2, pista:'Usa paréntesis para el ion poliatómico fosfato al cruzar las cargas.' },
+            { tema:'Enlace y Lewis', pregunta:'En la glucosa, los enlaces C–C y C–H se clasifican como:', opciones:['Iónicos','Covalentes polares','Covalentes apolares','Dativos'], correcta:2, pista:'ΔEN(C–C) = 0 y ΔEN(C–H) = 0,35 (< 0,4).' },
+
+            // Masas unitarias y masa molar (34-41)
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Qué tipo de masa unitaria (en u.m.a.) le corresponde al compuesto MgCO₃?', opciones:['Masa atómica','Masa molecular','Masa fórmula','Solo masa molar'], correcta:2, pista:'Primero identifica si MgCO₃ es iónico o molecular.' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Cuál es la masa molecular del amoniaco (NH₃)? (N=14, H=1)', opciones:['15 u.m.a.','17 u.m.a.','17 g/mol','14 u.m.a.'], correcta:1, pista:'Suma 1(14) + 3(1) y fíjate bien en la unidad que pide la pregunta.' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Cuál es la masa molar del MgCO₃? (Mg=24, C=12, O=16)', opciones:['84 u.m.a.','84 g/mol','68 g/mol','100 g/mol'], correcta:1, pista:'Suma 24 + 12 + 3(16). La masa molar se expresa en g/mol.' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Cuál es la masa fórmula del Na₂O? (Na=23, O=16)', opciones:['39 u.m.a.','62 u.m.a.','62 g/mol','46 u.m.a.'], correcta:1, pista:'Hay 2 átomos de sodio (2×23) y 1 de oxígeno (16).' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Cuál es la masa molar del acetaminofeno (C₈H₉NO₂)?', opciones:['151 u.m.a.','151 g/mol','180 g/mol','121 g/mol'], correcta:1, pista:'Suma 8(12) + 9(1) + 1(14) + 2(16).' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Cuál de las siguientes afirmaciones sobre el agua (H₂O) es correcta?', opciones:['1 mol de H₂O pesa 18 u.m.a.','1 molécula de H₂O pesa 18 g','1 mol de H₂O pesa 18 g','1 mol de H₂O tiene 18 moléculas'], correcta:2, pista:'Recuerda diferenciar entre una molécula (u.m.a.) y un mol (g).' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Qué tipo de masa unitaria corresponde al argón (Ar)?', opciones:['Masa atómica','Masa molecular','Masa fórmula','Unidad fórmula'], correcta:0, pista:'El argón es un gas noble (monoatómico).' },
+            { tema:'Masas Unitarias y Molar', pregunta:'¿Cuál es la masa molar del CaF₂? (Ca=40, F=19)', opciones:['59 g/mol','78 g/mol','78 u.m.a.','98 g/mol'], correcta:1, pista:'Calcula 1(40) + 2(19).' },
+
+            // Cálculos de mol y Número de Avogadro (42-52)
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas partículas hay en exactamente 1 mol de cualquier sustancia?', opciones:['12 partículas','6,022 × 10²³ partículas','3,011 × 10²³ partículas','1,66 × 10⁻²⁴ partículas'], correcta:1, pista:'Es el valor del Número de Avogadro (Nₐ).' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas moléculas hay en 0,5 moles de H₃PO₄?', opciones:['6,022 × 10²³','3,011 × 10²³','1,204 × 10²⁴','0,5 × 98'], correcta:1, pista:'Multiplica 0,5 por el Número de Avogadro.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas moles de moléculas hay en 45 g de H₂SO₄? (M̄ = 98 g/mol)', opciones:['0,46 mol','2,18 mol','0,92 mol','4410 mol'], correcta:0, pista:'Aplica n = m / M̄ = 45 / 98.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas moles de unidades fórmula hay en 110 g de Mg(OH)₂? (M̄ = 58 g/mol)', opciones:['0,53 mol','1,90 mol','3,14 mol','6,02 mol'], correcta:1, pista:'Divide la masa (110 g) entre la masa molar (24 + 34 = 58 g/mol).' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas unidades fórmula hay en 2,5 moles de CaCl₂?', opciones:['2,5 × 10²³','1,51 × 10²⁴','6,022 × 10²³','3,01 × 10²³'], correcta:1, pista:'Multiplica 2,5 por 6,022 × 10²³.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas moléculas hay en 8,8 g de CO₂? (M̄ = 44 g/mol)', opciones:['1,20 × 10²³','6,02 × 10²³','3,01 × 10²³','0,20 moléculas'], correcta:0, pista:'Primero halla las moles: 8,8 / 44 = 0,2 mol; luego multiplica por Nₐ.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuál es la masa en gramos de 0,0287 moles de aspirina (M̄ = 180 g/mol)?', opciones:['0,00016 g','5,17 g','18,0 g','51,7 g'], correcta:1, pista:'Despeja m = n × M̄.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas moles de iones Mg²⁺ hay en 2,5 moles de Mg₃(PO₄)₂?', opciones:['2,5 mol','5,0 mol','7,5 mol','1,25 mol'], correcta:2, pista:'Por cada 1 unidad fórmula hay 3 iones Mg²⁺.' },
+            { tema:'Mol y Avogadro', pregunta:'Si tienes 10 g de HCl (M̄ = 36,5 g/mol), ¿cuántas moléculas contiene?', opciones:['1,65 × 10²³','6,02 × 10²³','2,20 × 10²⁴','0,27 moléculas'], correcta:0, pista:'Calcula (10 × 6,022 × 10²³) / 36,5.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuántas moles de Na₂CO₃ (M̄ = 106 g/mol) hay en 200 g de muestra?', opciones:['0,53 mol','1,89 mol','2,00 mol','3,78 mol'], correcta:1, pista:'Divide 200 g entre 106 g/mol.' },
+            { tema:'Mol y Avogadro', pregunta:'¿Cuál es la masa en gramos de 1 mol de CO₂ (C=12, O=16)?', opciones:['28 g','44 g','64 g','44 u.m.a.'], correcta:1, pista:'Suma 12 + 2(16) y exprésalo en gramos.' }
+        ];
+
+        let preguntasActuales = [];
+        let quizIndex = 0;
+        let quizAciertos = 0;
+        let intentoActual = 0;
+
+        function cargarQuiz() {
+            const shuffled = [...preguntasBase];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            preguntasActuales = shuffled.slice(0, 10);
+            quizIndex = 0;
+            quizAciertos = 0;
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            intentoActual = 0;
+            const container = document.getElementById('quiz-container');
+            if (quizIndex >= preguntasActuales.length) {
+                const pct = Math.round(quizAciertos / preguntasActuales.length * 100);
+                container.innerHTML = `
+                    <div class="quiz-container" style="text-align:center;">
+                        <h3 style="color:var(--eq-gold);">¡Ronda de 10 preguntas completada!</h3>
+                        <p style="font-size:1.6rem; margin:1rem 0;">✅ Lograste ${quizAciertos} de ${preguntasActuales.length} al primer intento</p>
+                        <p>Precisión inicial: ${pct}%</p>
+                        <p style="margin-top:0.5rem;">${pct >= 80 ? '🎉 ¡Excelente dominio de la Clase 3!' : '💡 Revisa la pestaña Conceptos y vuelve a intentarlo con nuevas preguntas aleatorias.'}</p>
+                        <button class="calc-button" onclick="cargarQuiz()" style="margin-top:1.5rem;">🔄 Nueva ronda aleatoria</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = preguntasActuales[quizIndex];
+            const opcionesHtml = q.opciones.map((opt, idx) =>
+                `<button class="quiz-option" onclick="evaluarOpcion(${quizIndex}, ${idx}, this)">${opt}</button>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <span>Pregunta ${quizIndex + 1} de ${preguntasActuales.length}</span>
+                        <span>✅ Aciertos al 1° intento: ${quizAciertos}</span>
+                    </div>
+                    <div class="quiz-badge">Tema: ${q.tema}</div>
+                    <div class="quiz-question">${q.pregunta}</div>
+                    <div class="quiz-options">${opcionesHtml}</div>
+                    <div class="quiz-feedback" id="feedback-actual"></div>
+                    <div class="quiz-actions">
+                        <button class="quiz-secondary-btn" onclick="mostrarPista(${quizIndex})">💡 Necesito una pista</button>
+                        <button class="quiz-secondary-btn" id="btn-siguiente" onclick="siguientePregunta()" style="display:none; background:var(--eq-gold); color:var(--eq-dark); border-color:var(--eq-gold);">Siguiente pregunta →</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function mostrarPista(idx) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            fb.innerHTML = `<strong>💡 Orientación para buscar la respuesta:</strong> ${q.pista}`;
+            fb.style.background = '#fff3cd';
+            fb.style.borderLeft = '5px solid #ffc107';
+            fb.style.display = 'block';
+        }
+
+        function evaluarOpcion(idx, opcionSeleccionada, btn) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            const opts = btn.parentElement.querySelectorAll('.quiz-option');
+
+            if (opcionSeleccionada === q.correcta) {
+                btn.classList.add('selected-ok');
+                opts.forEach(o => o.disabled = true);
+                if (intentoActual === 0) quizAciertos++;
+                fb.innerHTML = `<strong>✅ ¡Muy bien! Has encontrado la respuesta correcta.</strong><br><span style="font-size:0.95rem;">Orientación: ${q.pista}</span>`;
+                fb.style.background = '#d4edda';
+                fb.style.borderLeft = '5px solid #28a745';
+                fb.style.display = 'block';
+                document.getElementById('btn-siguiente').style.display = 'inline-block';
+            } else {
+                intentoActual++;
+                btn.classList.add('selected-try');
+                btn.disabled = true;
+                fb.innerHTML = `<strong>🤔 Aún no es la opción adecuada. Intenta de nuevo.</strong><br><strong>Orientación:</strong> ${q.pista}`;
+                fb.style.background = '#ffe6e6';
+                fb.style.borderLeft = '5px solid #dc3545';
+                fb.style.display = 'block';
+            }
+        }
+
+        function siguientePregunta() {
+            quizIndex++;
+            mostrarPregunta();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fcRenderCard();
+            cargarQuiz();
+            document.querySelectorAll('.img-container img, .molecule-img').forEach(img => {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() { window.open(this.src, '_blank'); });
+            });
+        });
+    </script>
+</body>
+</html>
